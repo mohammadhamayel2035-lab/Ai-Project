@@ -1,0 +1,97 @@
+How we work with the AI agent on SpendMonth
+
+This file describes the working method. PROJECT.md is the product brief: what the app must do, the sample numbers, and the phase checks. This file is about how we use the agent to get there.
+
+The course asks for a website built with an AI agent. We treat the agent as the person who writes the files. We keep the accounting decisions, the scope, and the check that the numbers are right.
+
+
+1. Who decides what
+
+We decide:
+
+- The subject is one person’s expenses across a month, for an accounting course.
+- The site is frontend only. Data stays in memory. Refreshing the page restores the sample.
+- The accounting ideas that must be visible: categories, recorded transactions, a budget against actual spending, a monthly report, and the difference between spending money and moving it between accounts.
+- The language of the screen is Arabic, right to left. Amounts use the shekel (ILS).
+- When a phase is finished, and whether the totals match the brief.
+
+The agent decides the HTML, CSS, and JavaScript that carry those decisions, inside the three files named in the brief: index.html, styles.css, and app.js.
+
+
+2. Write the brief before any code
+
+The first useful request was not “build the website.” It was “write a markdown file about the project, with phases.”
+
+That file, PROJECT.md, became the contract:
+
+- purpose and scope, including what is out of scope
+- screens and the data kept in memory
+- calculation rules
+- sample months with expected totals
+- eight phases, each with a “done when” check a person can see in the browser
+
+Later changes go back into that file. When the ledger grew accounts, transfers, recurring bills, and a pending charge, we asked the agent to update PROJECT.md so the brief still matches the app. The agent does not keep a private plan.
+
+
+3. One phase per request
+
+We do not ask for the whole app in one message. A request names the next phase and stops there.
+
+The order we actually used:
+
+1. Agree the idea. The first suggestion was a broader expense system. We corrected it: personal expenses across one month.
+2. Ask for PROJECT.md with phases.
+3. “Start with phase 1.” Then ask for a short summary of what is done and what is left.
+4. Ask for the look and the language as their own change: dark theme, indigo as the main color, Arabic with right-to-left layout.
+5. Phase 2, then phase 3.
+6. Set the currency to ILS (شيكل) before more screens depended on the old label.
+7. Phase 4, then phase 5, then phase 6.
+8. When the app felt too simple, ask how to make the ledger closer to real life. That became accounts, transfers, bills, a savings goal, and one pending charge. The March income, expense, and left-over totals had to stay the same.
+9. Update PROJECT.md from the new behavior.
+
+A phase starts only after the previous check is believable. Phase 4 did not start until March and April totals came from the data. New features are not allowed to break a number the brief already fixed.
+
+
+4. How a request is written
+
+A useful request is short and points at something already written down.
+
+- Name the phase: “go for phase 4,” “continue with phase 5.”
+- Name the file when the change is the brief: “update PROJECT.md based on the new changes.”
+- Name the number the screen must show, when we already know it: March income 8,600, expenses 3,630, left over 4,970.
+- Correct a wrong direction in the next message. “No, the idea is personal expense across the month” is enough. We do not restate the whole course.
+- Ask for one extra thing as its own message: currency, Arabic, dark theme. Mixing that into a phase makes it hard to see which part failed.
+
+After a phase, we ask what was finished and what is still ahead, in a few lines. That summary is for us, so the next request can name the next phase without rereading the code.
+
+
+5. How we check the agent
+
+We do not treat a finished reply as a finished phase. The check is the one written in PROJECT.md, done in the browser after a refresh.
+
+- Open the four views and switch March and April. April must not show March’s groceries.
+- Compare the three headlines to section 7: income, expenses, left over.
+- Add the demo expense (45, Eating out, in March) and see expenses move from 3,630 to 3,675. Delete it and see the old total return. April must not gain that line.
+- Change a budget in March and confirm April’s limit did not move.
+- On the month summary, closing balance equals opening net plus income minus expenses. A transfer day shows an amount and the same balance as the day before.
+- On a fresh March, cash is 215, the bank is 7,320, card debt is 565, and net worth is 6,970. Recording the 39.90 subscription raises expenses and card debt only. April still shows that bill unpaid.
+
+If a number disagrees with the brief, the next message says which number and which month. We do not ask the agent to “clean up the app” in general.
+
+
+6. What we keep out of the agent’s hands
+
+These stay refusals, even if a later idea sounds useful:
+
+- a server, a database, login, or saving after refresh
+- bank connections, receipt photos, more than one currency, or a shared household
+- employees, approvals, or journal entries for a business
+
+Real life, for this course, means a clearer personal ledger: where the money sits, which bill is still unpaid, and which charge has not settled. It does not mean a bigger system.
+
+
+7. What this method is for
+
+The agent is fast at files. It is not the accountant. The work we are graded on is the sequence: choose the accounting story, write it down with expected numbers, feed the agent one phase, and accept the phase only when those numbers appear on the screen.
+
+PROJECT.md is what to build. This file is how we talk to the agent while building it.

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مصروف الشهر</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <p class="eyebrow">دفتر ليلى الشخصي</p>
+      <h1>مصروف الشهر</h1>
+      <p class="brand-note">راتب، عمل حر، فواتير شهرية، ونقد وبنك وبطاقة</p>
+    </div>
+    <label class="month-picker" for="month-select">
+      الشهر
+      <select id="month-select"></select>
+    </label>
+  </header>
+
+  <nav class="views" aria-label="الأقسام">
+    <button type="button" class="view-tab is-active" data-view="month"></button>
+    <button type="button" class="view-tab" data-view="transactions"></button>
+    <button type="button" class="view-tab" data-view="budgets"></button>
+    <button type="button" class="view-tab" data-view="summary"></button>
+  </nav>
+
+  <main id="content" class="content"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>
